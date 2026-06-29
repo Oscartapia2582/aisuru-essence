@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aisuru Essence — Plan de Negocios 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #FFFFFF;
+            --text: #111111;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --accent: #8B1A2D;
+            --accent-light: #B83A4E;
+            --border: #E5E5E5;
+            --border-light: #F0F0F0;
+            --surface: #FAFAFA;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* ===== REVEAL CORE ===== */
+        .reveal {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal .slides {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+        }
+
+        .reveal .slides section {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+            transform: translateX(100px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 3rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .reveal .slides section.present {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .reveal .slides section.past {
+            transform: translateX(-100px);
+        }
+
+        .reveal .slides section.future {
+            transform: translateX(100px);
+        }
+
+        /* ===== SLIDE CONTENT ===== */
+        .slide-content {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .slide-content.centered {
+            text-align: center;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        h4 {
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+
+        p, li {
+            font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .tagline {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .subtitle {
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-info {
+            font-size: clamp(0.75rem, 1.1vw, 0.85rem);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 1.5rem 0;
+        }
+
+        .divider.center {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .card-grid.three {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card-grid.two {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+        }
+
+        thead {
+            background: var(--surface);
+        }
+
+        th {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.875rem 1.25rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--surface);
+        }
+
+        /* ===== STAT BOXES ===== */
+        .stats-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 160px;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+            line-height: 1.7;
+        }
+
+        .warning-box {
+            background: #FFF8F0;
+            border-left: 3px solid #E67E22;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box p {
+            margin: 0;
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+            line-height: 1.7;
+            color: #8B5A00;
+        }
+
+        .note-box {
+            background: #F8F9FA;
+            border-left: 3px solid var(--text-muted);
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .note-box p {
+            margin: 0;
+            font-size: clamp(0.75rem, 1.1vw, 0.85rem);
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 26, 45, 0.2);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:disabled:hover {
+            background: var(--bg);
+            color: var(--text);
+            border-color: var(--border);
+            transform: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .slide-counter {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 0 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* ===== FULLSCREEN BUTTON ===== */
+        .fullscreen-btn {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 100;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .fullscreen-btn:hover {
+            color: var(--text);
+            border-color: var(--text-muted);
+        }
+
+        /* ===== SCROLL HINT ===== */
+        .scroll-hint {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            animation: fadePulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fadePulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        /* ===== COVER SLIDE SPECIAL ===== */
+        .cover-slide .slide-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .cover-slide .tagline {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-bottom: 2rem;
+        }
+
+        .cover-slide h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .cover-slide .meta-info {
+            margin-top: 2rem;
+            font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .reveal .slides section {
+                padding: 2rem 1.25rem;
+            }
+
+            .card-grid.three,
+            .card-grid.two {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                flex-direction: column;
+            }
+
+            .stat-box {
+                min-width: 100%;
+            }
+
+            .nav-controls {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            table {
+                font-size: 0.7rem;
+            }
+
+            th, td {
+                padding: 0.6rem 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+
+            .reveal .slides section {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .reveal .slides section {
+                position: relative;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                page-break-after: always;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .nav-controls,
+            .progress-bar,
+            .fullscreen-btn,
+            .scroll-hint {
+                display: none !important;
+            }
+        }
+
+        /* ===== HIDE SCROLLBAR ===== */
+        .reveal .slides section::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .reveal .slides section::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .reveal .slides section::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        /* ===== FRAGMENT ANIMATIONS ===== */
+        .fragment {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .fragment.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: Cover -->
+            <section class="cover-slide" data-transition="slide">
+                <div class="slide-content centered">
+                    <p class="tagline">"Toda corona merece su ritual."</p>
+                    <div class="divider center"></div>
+                    <h1>PLAN DE NEGOCIOS</h1>
+                    <p class="meta-info">Documento confidencial · Junio 2026</p>
+                    <p class="meta-info" style="margin-top: 1rem;">Santo Domingo, República Dominicana</p>
+                    <p class="meta-info">Tel: (829) 747-9929 · operaciones@aisuruessence.com · aisuruessence.com</p>
+                    <p class="meta-info" style="margin-top: 1.5rem;"><strong>Preparado por: Oscar Tapia, Gerencia</strong></p>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: Resumen Ejecutivo -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 1</h4>
+                    <h2>Resumen Ejecutivo</h2>
+                    <div class="divider"></div>
+                    <p>Aisuru Essence es una marca de cuidado capilar premium fundada en República Dominicana, que reinterpreta el ritual de belleza japonés para el consumidor latinoamericano. El nombre se deriva del verbo japonés <em>(aisuru, "amar profundamente")</em>, y encapsula la filosofía central de la marca: transformar el cuidado del cabello en un acto diario de amor propio.</p>
+                    <p>La marca ofrece un sistema ritual de seis pasos (con intenciones de ir agregando más en un futuro)—dirigido a todo tipo de cabello— que combina estética premium, narrativa cultural japonesa y un posicionamiento de precio comparable a referentes como Kérastase, Shu Uemura, Olaplex, Moroccanoil y Redken, Hair Plu,s formulado específicamente para el consumidor hispanohablante.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: ¿Qué vende y a quién? -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Resumen Ejecutivo</h4>
+                    <h2>¿Qué vende y a quién?</h2>
+                    <div class="divider"></div>
+                    <p>El catálogo se organiza con una línea de 6 pasos, con la visión de sacar tres líneas más —<strong>HANA</strong> (cabello seco y dañado), <strong>KAZE</strong> (cabello rizado o afro) y <strong>SORA</strong> (cabello liso o fino)— con seis SKUs cada una.</p>
+                    <div class="highlight-box">
+                        <p><strong>El producto ancla es el ritual de seis pasos</strong>, vendido individualmente o como kit completo. El mercado objetivo primario son consumidoras de República Dominicana que ya compran marcas premium de cuidado capilar y buscan identidad cultural propia frente a las marcas globales genéricas, en primera instancia el lanzamiento se concentrará en República Dominicana.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: Cómo gana dinero -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Resumen Ejecutivo</h4>
+                    <h2>Cómo gana dinero</h2>
+                    <div class="divider"></div>
+                    <p>Modelo <strong>100% directo al consumidor (DTC)</strong>: ecommerce propio, WhatsApp Business y redes sociales, con manufactura local.</p>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-value">RD$5,040</div>
+                            <div class="stat-label">Precio kit (30% dto)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$1,000</div>
+                            <div class="stat-label">Costo producción</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$4,040</div>
+                            <div class="stat-label">Margen bruto unitario</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">80.2%</div>
+                            <div class="stat-label">Margen bruto %</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">El kit completo se vende a RD$5,040 (30% de descuento sobre el precio de lista de RD$7,200), con un costo de producción de RD$1,000 por unidad y un margen bruto unitario de RD$4,040 (80.2%) esto sin incluir todavía los gastos operativos y publicidad.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: Cuánto necesita invertir -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Resumen Ejecutivo</h4>
+                    <h2>Cuánto necesita invertir y potencial de crecimiento</h2>
+                    <div class="divider"></div>
+                    <p>Capital invertido a la fecha: <strong>RD$50,000</strong> (plataforma ecommerce, compra de Hosting y dominio, suscripciones a herramientas para el desarrollo del proyecto).</p>
+                    <div class="highlight-box">
+                        <p><strong>Se busca levantar RD$400,000 adicionales</strong> para producción, marketing de lanzamiento, plataforma digital y contingencia.</p>
+                    </div>
+                    <div class="stats-row" style="margin-top: 2rem;">
+                        <div class="stat-box">
+                            <div class="stat-value">RD$3.6M</div>
+                            <div class="stat-label">Año 1</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$4.7M</div>
+                            <div class="stat-label">Año 2 (+30%)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$5.8M</div>
+                            <div class="stat-label">Año 3 (+25%)</div>
+                        </div>
+                    </div>
+                    <div class="note-box" style="margin-top: 1.5rem;">
+                        <p><strong>NOTA METODOLÓGICA:</strong> Las proyecciones de volumen de ventas son estimaciones conservadoras basadas en benchmarks de lanzamiento de marcas DTC de belleza en Latinoamérica, no en datos históricos de venta propios, ya que la marca está en fase de pre-lanzamiento total. Hay que revisar y ajustar estas cifras trimestralmente una vez iniciada la operación comercial.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: Descripción de la empresa -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 2</h4>
+                    <h2>Descripción de la empresa</h2>
+                    <div class="divider"></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nombre comercial</strong></td>
+                                    <td>Aisuru Essence</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ubicación</strong></td>
+                                    <td>Santo Domingo, República Dominicana</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tipo de empresa</strong></td>
+                                    <td>Sociedad de Responsabilidad Limitada (SRL) — proyectada, aún no constituida formalmente</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha estimada de inicio</strong></td>
+                                    <td>Pendiente de definir (ver sección de riesgos — depende de cierre de capital y registro legal)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: Origen del nombre -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Descripción de la empresa</h4>
+                    <h2>Origen del nombre</h2>
+                    <div class="divider"></div>
+                    <p class="tagline" style="font-size: clamp(1.2rem, 2.5vw, 1.8rem); margin-bottom: 2rem;">Aisuru Essence</p>
+                    <p>Aisuru Essence toma su nombre del verbo japonés <em>(aisuru)</em>, <strong>"amar profundamente"</strong>. La marca traduce este concepto a un sistema de cuidado capilar que convierte la rutina diaria en un ritual de auto-cuidado, formulado y comunicado para la sensibilidad y las necesidades capilares del consumidor latinoamericano.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: Misión, Visión, Valores, Propósito -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Descripción de la empresa</h4>
+                    <h2>Misión, Visión, Valores y Propósito</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="card-title">Misión</div>
+                            <p class="card-text">Ofrecer productos de lujo accesible con formulaciones profesionales que respetan y realzan la diversidad capilar — rizado, liso, afro, ondulado, libre.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Visión</div>
+                            <p class="card-text">Ser la marca de cuidado capilar premium líder en República Dominicana, expandiéndose hacia Latinoamérica como referente de la fusión entre ritual oriental y esencia latina. En diez años, ser la referencia premium de cuidado capilar femenino en el mercado hispanohablante — nacida en República Dominicana, reconocida en la región.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Valores</div>
+                            <p class="card-text">Amor propio. Inclusividad real. Excelencia accesible. Autenticidad. Comunidad emocional. Rituales que sanan. Transformación. Ciencia con alma. Sostenibilidad.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Propósito</div>
+                            <p class="card-text">Convertir el ritual del cuidado capilar en un acto de amor propio, celebrando cada tipo de cabello que hace única a la mujer dominicana y latina.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: Estructura Legal -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Descripción de la empresa</h4>
+                    <h2>Estructura Legal — Pendiente de ejecución</h2>
+                    <div class="divider"></div>
+                    <p>La empresa aún no se encuentra constituida formalmente. La constitución como <strong>SRL</strong> bajo legislación dominicana está recomendada por su flexibilidad para negocios de consumo en crecimiento y por la protección de responsabilidad limitada que ofrece a los socios fundadores, pero a la fecha de este documento sigue pendiente, junto con el registro de marca ante <strong>ONAPI</strong>.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: Problema que resuelve -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 3</h4>
+                    <h2>Problema que resuelve la marca</h2>
+                    <div class="divider"></div>
+                    <p>El dolor del consumidor identificado a través de las tres buyer personas de la marca no es únicamente funcional (caída, cabello maltratado, falta de crecimiento): es también de <strong>identidad y experiencia</strong>. Las clientas objetivo ya compran marcas premium, pero no encuentran una marca con narrativa cultural propia que las represente.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 11: Dolores específicos por segmento -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Problema que resuelve</h4>
+                    <h2>Dolores específicos por segmento</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid three">
+                        <div class="card">
+                            <div class="card-title">Sofía (28–35)</div>
+                            <p class="card-text"><strong>Profesional urbana</strong></p>
+                            <p class="card-text" style="margin-top: 0.5rem; font-style: italic;">"Mi cabello luce opaco y sin vida"</p>
+                            <p class="card-text">Busca transformación visible, no solo mantenimiento.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">María (32–45)</div>
+                            <p class="card-text"><strong>Madre con poco tiempo</strong></p>
+                            <p class="card-text" style="margin-top: 0.5rem; font-style: italic;">"No tengo tiempo para rituales largos"</p>
+                            <p class="card-text">Necesita efectividad real sin promesas vacías, en una rutina que pueda sostener.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Valentina (18–28)</div>
+                            <p class="card-text"><strong>Comunidad curly</strong></p>
+                            <p class="card-text" style="margin-top: 0.5rem; font-style: italic;">"Los productos para rizos no funcionan en mi tipo 4c"</p>
+                            <p class="card-text">Frustración con fórmulas genéricas que no respetan la textura afro/rizada.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 1.5rem;">
+                        <p><strong>El hilo común:</strong> el mercado actual ofrece o bien marcas globales sin storytelling local, o bien marcas masivas sin diferenciación emocional ni ritual. Ninguna combina eficacia, identidad cultural y experiencia sensorial premium.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 12: Propuesta de valor -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 4</h4>
+                    <h2>Propuesta de valor</h2>
+                    <div class="divider"></div>
+                    <p class="tagline" style="font-size: clamp(1.1rem, 2vw, 1.5rem); margin-bottom: 2rem;">Tratamientos profesionales con filosofía oriental de amor profundo, formulados para cada corona de mujer — porque toda mujer tiene una historia con su cabello.</p>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <p class="card-text"><strong>Lujo de ritual, precio de realidad.</strong> La experiencia sensorial de marcas premium globales, con la cercanía de una amiga.</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text"><strong>Fórmulas científicas con alma poética.</strong> Una marca capilar premium que comunica en español —literal y emocionalmente— para el mercado latino.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13: Diferenciadores -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Propuesta de valor</h4>
+                    <h2>Diferenciadores frente a la competencia</h2>
+                    <div class="divider"></div>
+                    <ul>
+                        <li><strong>Posicionamiento cultural:</strong> ningún competidor directo (Hairplus, Boé, Kérastase, Olaplex, Moroccanoil) ofrece narrativa de ritual japonés diseñada para el consumidor latino.</li>
+                        <li><strong>Producción local en República Dominicana:</strong> reduce tiempos de reabastecimiento y costos logísticos frente a marcas importadas.</li>
+                        <li><strong>Sistema de identidad de marca completo antes del lanzamiento</strong> (paleta, tipografía, isotipo, manual de identidad) — ventaja de ejecución poco común en una marca pre-lanzamiento.</li>
+                        <li><strong>Estructura de margen bruto favorable</strong> por fabricación local, que permite invertir agresivamente en adquisición sin sacrificar rentabilidad unitaria.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 14: Productos y servicios -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 5</h4>
+                    <h2>Productos y servicios</h2>
+                    <h3>El sistema ritual de seis pasos</h3>
+                    <div class="divider"></div>
+                    <p>Producto insignia: ritual capilar de seis pasos, vendido individualmente o como kit completo presentado en bolso de marca.</p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Función dentro del ritual</th>
+                                    <th style="text-align: right;">Precio individual (RD$)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Gota Sellador de Brillo</strong></td>
+                                    <td>Sellado final de brillo y luminosidad</td>
+                                    <td style="text-align: right;">619</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Shampoo Reestructurante</strong></td>
+                                    <td>Limpieza ritual base</td>
+                                    <td style="text-align: right;">1,095</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mascarilla Reestructurante Intensiva</strong></td>
+                                    <td>Tratamiento intensivo de reparación</td>
+                                    <td style="text-align: right;">1,648</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gotero Sérum Anti Caída y Crecimiento</strong></td>
+                                    <td>Tratamiento concentrado de alta potencia</td>
+                                    <td style="text-align: right;">1,649</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Laceador Progresivo</strong></td>
+                                    <td>Definición y disciplina del cabello</td>
+                                    <td style="text-align: right;">1,095</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Leave Progresivo</strong></td>
+                                    <td>Protección e hidratación continua</td>
+                                    <td style="text-align: right;">1,094</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="stats-row" style="margin-top: 1.5rem;">
+                        <div class="stat-box">
+                            <div class="stat-value">RD$7,200</div>
+                            <div class="stat-label">Precio de lista (ritual completo)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$5,040</div>
+                            <div class="stat-label">Precio kit lanzamiento (-30%)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$1,160</div>
+                            <div class="stat-label">Ahorro absoluto</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 15: Líneas de producto -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Productos y servicios</h4>
+                    <h2>Líneas de producto por tipo de cabello</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid three">
+                        <div class="card">
+                            <div class="card-title">HANA</div>
+                            <p class="card-text">Cabello seco y dañado, enfoque en reparación intensiva.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">KAZE</div>
+                            <p class="card-text">Cabello rizado o afro, enfoque en definición e hidratación.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">SORA</div>
+                            <p class="card-text">Cabello liso o fino, enfoque en ligereza y brillo.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.5rem;">Cada línea cuenta con <strong>seis SKUs desarrollados</strong>, dirigidos a las necesidades capilares específicas de su segmento.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 16: Público objetivo -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 6</h4>
+                    <h2>Público objetivo</h2>
+                    <div class="divider"></div>
+                    <p>El mercado objetivo primario es la <strong>consumidora latinoamericana</strong>, con foco inicial en República Dominicana, que ya compra marcas premium de cuidado capilar, valora el ritual y la experiencia sensorial, busca identidad cultural propia, es usuaria activa de redes sociales y repone su compra cada <strong>30 a 60 días</strong>.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: Buyer Persona 1 -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Público objetivo</h4>
+                    <h2>Buyer Persona 1 — Sofía, La Buscadora de Transformación</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="card-title">Perfil</div>
+                            <p class="card-text">28–35 años · Profesional urbana · Cabello teñido o con tratamientos · Gasto estimado $60–100/mes en belleza · Activa en Instagram y TikTok.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Motivación</div>
+                            <p class="card-text"><strong>Dolor:</strong> "Mi cabello luce opaco y sin vida."</p>
+                            <p class="card-text"><strong>Deseo:</strong> "Quiero un cabello de anuncio."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: Buyer Persona 2 -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Público objetivo</h4>
+                    <h2>Buyer Persona 2 — María, La Mamá Consciente</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="card-title">Perfil</div>
+                            <p class="card-text">32–45 años · Madre con poco tiempo · Cabello seco o maltratado por el estrés · Gasto estimado $25–35/mes · Compra por recomendación.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Motivación</div>
+                            <p class="card-text"><strong>Dolor:</strong> "No tengo tiempo para rituales largos."</p>
+                            <p class="card-text"><strong>Deseo:</strong> "Algo que funcione de verdad, rápido."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 19: Buyer Persona 3 -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Público objetivo</h4>
+                    <h2>Buyer Persona 3 — Valentina, La Fanática del Cabello Rizado</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="card-title">Perfil</div>
+                            <p class="card-text">18–28 años · Gen Z / Millennial · Cabello rizado o afro · Muy activa en TikTok y YouTube · Gasto estimado $30–50/mes.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Motivación</div>
+                            <p class="card-text"><strong>Dolor:</strong> "Los productos para rizos no funcionan en mi tipo 4c."</p>
+                            <p class="card-text"><strong>Deseo:</strong> "Definición perfecta sin frizz."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 20: Presupuesto mensual -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Público objetivo</h4>
+                    <h2>Presupuesto mensual por clase social</h2>
+                    <div class="divider"></div>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-value">RD$1,500–1,800</div>
+                            <div class="stat-label">Clase baja</div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Por visitas que incluyen lavado, estilizado y uñas básicas.</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$2,000–2,500</div>
+                            <div class="stat-label">Clase media</div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Combinando servicios de peluquería y retoques estéticos.</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">RD$3,000–4,000</div>
+                            <div class="stat-label">Clase alta</div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Utilizando productos premium y procedimientos capilares o de estética especializados.</p>
+                        </div>
+                    </div>
+                    <div class="note-box" style="margin-top: 1.5rem;">
+                        <p><strong>NOTA METODOLÓGICA:</strong> Las cifras de gasto mensual de cada persona son estimaciones cualitativas de investigación interna, no datos de encuesta formal. Son útiles para guiar tono y oferta, pero no deben citarse como dato de mercado verificados, esto según investigación.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 21: Análisis de mercado -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 7</h4>
+                    <h2>Análisis de mercado</h2>
+                    <h3>Tamaño de mercado (con fuente verificada)</h3>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="stat-value" style="font-size: 1.8rem;">USD 82,000–116,000M</div>
+                            <div class="stat-label" style="margin-top: 0.5rem;">Mercado global de cuidado capilar</div>
+                            <p class="card-text" style="margin-top: 0.5rem; font-size: 0.75rem;">Fuente: IMARC, Grand View Research, Straits Research, Market Research Future. Crecimiento anual: 3%–9%.</p>
+                        </div>
+                        <div class="card">
+                            <div class="stat-value" style="font-size: 1.8rem;">USD 72,450M</div>
+                            <div class="stat-label" style="margin-top: 0.5rem;">Belleza y cuidado personal LATAM (2032)</div>
+                            <p class="card-text" style="margin-top: 0.5rem; font-size: 0.75rem;">Fuente: NocNoc Store. Crecimiento 7% anual — segunda región de mayor crecimiento global.</p>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="margin-top: 1.5rem;">
+                        <div class="stat-box">
+                            <div class="stat-value">5%</div>
+                            <div class="stat-label">Crecimiento anual cuidado capilar LATAM</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">&lt;10%</div>
+                            <div class="stat-label">Penetración e-commerce belleza en Brasil</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">68%</div>
+                            <div class="stat-label">Compras de belleza influenciadas por redes sociales</div>
+                        </div>
+                    </div>
+                    <div class="note-box" style="margin-top: 1.5rem;">
+                        <p>Fuente: NielsenIQ, State of Beauty 2025. La penetración de e-commerce en belleza varía drásticamente por país: menos del 10% en Brasil frente a 87% en China — LATAM está en el extremo bajo de adopción digital en belleza, no en el alto.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 22: Tendencias relevantes -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Análisis de mercado</h4>
+                    <h2>Tendencias relevantes</h2>
+                    <div class="divider"></div>
+                    <ul>
+                        <li>Migración del consumidor hacia rituales de cuidado personal percibidos como <strong>inversión en bienestar</strong>, no gasto discrecional.</li>
+                        <li>Fuerte tradición cultural de cuidado capilar en Latinoamérica, reforzando la disposición a pagar por marcas con <strong>identidad propia</strong>.</li>
+                        <li>Auge del movimiento curly y demanda creciente de <strong>inclusividad capilar real</strong> (no solo declarativa).</li>
+                        <li>Crecimiento explosivo: Aunque la penetración online total en Latam es menor comparada con mercados como Asia-Pacífico, la región registra <strong>tasas de expansión digital de doble dígito</strong>. Plataformas como Mercado Libre facilitan gran parte de este ecosistema en territorios dominicanos y latinoamericanos.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 23: Competencia -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 8</h4>
+                    <h2>Competencia</h2>
+                    <div class="divider"></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Fortaleza</th>
+                                    <th>Debilidad frente a Aisuru</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Marcas globales premium</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">Kérastase, Shu Uemura, Oribe, Olaplex, Moroccanoil, Redken, Wella, K18</span></td>
+                                    <td>Reconocimiento de marca y distribución amplia</td>
+                                    <td>Ausencia total de narrativa cultural latinoamericana o asiático-latina</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Marcas masivas / low-cost</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">OGX, Pantene, TRESemmé, Sedal, L'Oréal Elvive</span></td>
+                                    <td>Precio accesible, distribución masiva</td>
+                                    <td>Sin diferenciación emocional ni comunidad; sin ritual</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Marcas DTC emergentes</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">SheaMoisture, Briogeo, Prose, Bomb Curls, Melanin Haircare, Afro Love</span></td>
+                                    <td>Estrategias de contenido digital efectivas, comunidad activa</td>
+                                    <td>Compiten por el mismo consumidor digital — competencia más directa en adquisición pagada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 24: Ventajas competitivas -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 9</h4>
+                    <h2>Ventajas competitivas</h2>
+                    <div class="divider"></div>
+                    <ul>
+                        <li><strong>Fórmulas y narrativa de ritual japonés-latino:</strong> combinación no replicada por competidores directos.</li>
+                        <li><strong>Branding premium completo y verificado:</strong> paleta Crimson Aisuru, tipografía Cormorant Garamond + Jost, manual de identidad de 24 páginas, isotipo y variantes de logo ya desarrollados — antes del lanzamiento.</li>
+                        <li><strong>Producción local:</strong> control de calidad y reducción de tiempos logísticos frente a marcas importadas.</li>
+                        <li><strong>Estructura de margen bruto favorable</strong>, que permite reinversión agresiva en adquisición de clientes.</li>
+                        <li><strong>Sistema de ritual de seis pasos</strong> como producto ancla, diferenciado frente a productos sueltos sin storytelling.</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>QUÉ HACE DIFÍCIL COPIAR ESTO — Y QUÉ NO:</strong> El sistema de identidad visual y la narrativa son defendibles mientras estén protegidos legalmente — lo que hoy NO es el caso: el registro de marca ante ONAPI sigue pendiente. Sin ese registro, la combinación círculo + A serif + paleta crimson es un activo de marca vulnerable a réplica una vez la marca genere tracción visible en redes sociales. La verdadera barrera de entrada (identidad + ritual + producción local) solo se sostiene si se formaliza la protección legal antes de escalar visibilidad.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 25: Modelo de negocio -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 10</h4>
+                    <h2>Modelo de negocio</h2>
+                    <div class="divider"></div>
+                    <p>Aisuru Essence opera bajo un modelo <strong>directo al consumidor (DTC)</strong> por canal digital, con manufactura local y venta tanto de productos individuales como del kit ritual completo de seis pasos con vista a seguir agregando productos al catálogo, que constituye el producto ancla de la marca.</p>
+                    <div class="card-grid two" style="margin-top: 1.5rem;">
+                        <div class="card">
+                            <div class="card-title">Canales</div>
+                            <ul class="card-text" style="margin-left: 1rem;">
+                                <li>Ecommerce propio (sitio de una página, con CTA a WhatsApp, agregar métodos de pago).</li>
+                                <li>WhatsApp Business — canal de conversión directa: (829) 747-9929.</li>
+                                <li>Instagram y TikTok — contenido orgánico y pauta paga.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Fuentes de ingreso</div>
+                            <ul class="card-text" style="margin-left: 1rem;">
+                                <li>Venta de productos individuales del ritual.</li>
+                                <li>Kit ritual completo de seis pasos (oferta de entrada principal, mayor ticket promedio).</li>
+                                <li>Líneas para crear HANA / KAZE / SORA — venta individual por tipo de cabello.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="note-box" style="margin-top: 1.5rem;">
+                        <p><strong>ALCANCE ACTUAL DEL MODELO — SIN VALIDAR AÚN:</strong> No se contempla en esta fase distribución mayorista, venta en puntos físicos de terceros, ni modelo de membresías o suscripción. El sitio actual es de una sola página, sin infraestructura de blog. Cualquier expansión de canal (salones aliados, suscripción, distribución mayorista) es una decisión futura, no parte del modelo validado en este documento. Pero será agregado para dar mayor visibilidad a la marca.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 26: Estrategia de marketing digital -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 11</h4>
+                    <h2>Estrategia de marketing digital</h2>
+                    <h3>Mensaje de marca</h3>
+                    <div class="divider"></div>
+                    <p>La comunicación se centra en dos pilares: (1) <strong>el ritual como acto de amor propio diario</strong>, y (2) <strong>la herencia japonesa reinterpretada para la mujer latinoamericana</strong>. Tono cálido, aspiracional y cuidado — evitando el lenguaje genérico de "cuidado capilar" de las marcas masivas.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 27: Canales y tácticas -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Estrategia de marketing digital</h4>
+                    <h2>Canales y tácticas</h2>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <div class="card-title">Meta Ads</div>
+                            <p class="card-text">Segmentación por interés en belleza premium, cuidado capilar y marcas competidoras, foco en mercado dominicano.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Google Ads</div>
+                            <p class="card-text">Captura de búsqueda activa por términos de tratamientos capilares premium y comparación con marcas de referencia.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Influencer Marketing</div>
+                            <p class="card-text">Microinfluencers de belleza y estilo de vida en República Dominicana, priorizados sobre macroinfluencers por mayor afinidad y conversión.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Contenido generado por usuario (UGC)</div>
+                            <p class="card-text">Uso real del ritual, optimizado para pauta paga y feed orgánico.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.5rem;"><strong>Contenido orgánico:</strong> patrón de feed de nueve celdas, historias destacadas, hashtags <em>#AisuruEssence #RitualAisuru #AisuruRD</em>.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 28: Presupuesto de lanzamiento -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Estrategia de marketing digital</h4>
+                    <h2>Presupuesto de lanzamiento</h2>
+                    <div class="divider"></div>
+                    <div class="highlight-box">
+                        <p><strong>RD$100,000</strong> destinados a publicidad y adquisición (ver sección 15). Se recomienda destinar al menos <strong>40%</strong> a fase de prueba de creativos (UGC e influencers) antes de escalar gasto en Meta Ads y Google Ads hacia los formatos de mejor desempeño, con seguimiento semanal de CAC durante los primeros 60 días.</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>ADVERTENCIA DE CUMPLIMIENTO PUBLICITARIO:</strong> No usar cifras de prueba social no verificadas (por ejemplo, conteos de clientas o testimonios numéricos) en publicidad real mientras la marca esté en pre-lanzamiento sin ventas registradas. Esto constituye riesgo de cumplimiento ante las políticas de Meta Ads y Google Ads sobre afirmaciones engañosas, además de riesgo reputacional si una clienta pregunta por reseñas que no existen.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 29: Estrategia de ventas -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 12</h4>
+                    <h2>Estrategia de ventas</h2>
+                    <div class="divider"></div>
+                    <p>Todo el contenido digital y la pauta paga dirigen al cliente hacia el catálogo y el cierre de venta vía <strong>WhatsApp Business ((829) 747-9929)</strong> o el sitio ecommerce — no existe punto de venta físico en esta fase.</p>
+                    <div class="card-grid two" style="margin-top: 1.5rem;">
+                        <div class="card">
+                            <div class="card-title">Mecanismos de cierre</div>
+                            <p class="card-text">WhatsApp Business como canal de conversión directa y atención personalizada.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Kit ritual como oferta de entrada</div>
+                            <p class="card-text">El descuento de 30% (RD$1,160 de ahorro absoluto) se comunica en pesos, no solo en porcentaje, para maximizar percepción de valor en una primera compra.</p>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>PENDIENTE DE DEFINIR:</strong> Este documento no cuenta aún con un programa de fidelización, embudo automatizado de WhatsApp, ni política de descuento por recompra — elementos típicos de una estrategia de ventas DTC madura. Hay que definirlos antes del lanzamiento o, como mínimo, antes de escalar la inversión en adquisición pagada, ya que el costo de adquirir una clienta nueva sin un mecanismo de retención reduce el retorno real de cada peso invertido en marketing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 30: Operaciones -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 13</h4>
+                    <h2>Operaciones</h2>
+                    <h3>Producción</h3>
+                    <div class="divider"></div>
+                    <p>Manufactura local en República Dominicana. La producción se organiza por kit completo (los seis productos del ritual más el bolso de presentación), con un costo estimado de <strong>RD$1,000 por unidad</strong>, validado mediante una corrida de producción real.</p>
+                    <div class="card-grid two" style="margin-top: 1.5rem;">
+                        <div class="card">
+                            <div class="card-title">Distribución y cumplimiento de pedidos</div>
+                            <p class="card-text">Modelo 100% DTC a través del sitio ecommerce propio y WhatsApp Business. El cumplimiento de pedidos se gestiona desde la base de operaciones en Santo Domingo. No se contempla distribución mayorista ni venta en puntos físicos de terceros en esta fase. A tratarlo conforme vayamos avanzando.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Gestión de inventario</div>
+                            <p class="card-text">Dado que la marca está en pre-lanzamiento sin historial de ventas, se estarán produciendo 120 líneas, un modelo de producción por lotes pequeños y reabastecimiento frecuente (just-in-time ajustado), evitando comprometer capital excesivo en inventario antes de validar la velocidad real de venta.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 31: Riesgo operativo -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Operaciones</h4>
+                    <h2>Riesgo operativo abierto</h2>
+                    <div class="divider"></div>
+                    <div class="warning-box">
+                        <p><strong>LOGÍSTICA DE ÚLTIMA MILLA:</strong> No existe actualmente información definida sobre el método de envío a domicilio (mensajería propia, delivery por aplicación o courier nacional) ni sobre el costo de envío al cliente final. Se ha pensado en hacer la entrega gratis en Santo Domingo si el pedido pasa de los RD$ 4,000. Esto es algo que se debe definir antes del lanzamiento: el costo de última milla impacta directamente el margen neto por pedido y debe comunicarse con claridad para evitar abandono de carrito por costos de envío inesperados.</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1rem;">
+                        <p><strong>DEPENDENCIA DE PROVEEDOR ÚNICO:</strong> La fabricación depende actualmente de un solo proveedor de manufactura local. Es recomendable formalizar un acuerdo de manufactura por escrito que incluya cláusulas de exclusividad de fórmula, capacidad mínima garantizada de producción mensual, y un plan de contingencia (segundo proveedor o capacidad de respaldo).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 32: Recursos humanos -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 14</h4>
+                    <h2>Recursos humanos</h2>
+                    <div class="divider"></div>
+                    <p>Actualmente, <strong>Oscar Tapia</strong> ocupa el rol de Gerencia y lidera la totalidad de las funciones estratégicas, de marca y operativas de la empresa. No existen socios fundadores adicionales ni equipo formal más allá de la Gerencia a la fecha de este documento.</p>
+                    <h3 style="margin-top: 2rem;">Plan de contratación — próximos 12 meses</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rol</th>
+                                    <th>Función principal</th>
+                                    <th>Modalidad sugerida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Ventas / Comercial</strong></td>
+                                    <td>Atención al cliente vía WhatsApp Business, cierre de venta, gestión de pedidos y seguimiento postventa</td>
+                                    <td>Pendiente de definir (directo o freelance)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Marketing</strong></td>
+                                    <td>Ejecución de pauta paga (Meta Ads, Google Ads), gestión de contenido orgánico y coordinación con microinfluencers</td>
+                                    <td>Pendiente de definir (directo o freelance)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Logística</strong></td>
+                                    <td>Cumplimiento de pedidos, gestión de inventario y coordinación de envío de última milla</td>
+                                    <td>Pendiente de definir (directo o freelance)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>PENDIENTE DE DEFINIR — ANTES DE PRESENTAR A INVERSIONISTAS:</strong> Los roles de Ventas, Marketing y Logística están confirmados como prioridad de contratación, pero aún faltan: (1) si serán empleados directos o subcontratistas, (2) el presupuesto mensual destinado a cada rol, y (3) el momento exacto de incorporación dentro de los próximos 12 meses. El presupuesto de RD$400,000 (sección 15) no incluye actualmente una línea específica de nómina o honorarios para estos tres roles — esto debe resolverse antes de presentar el documento a un inversionista, ya que la ausencia de presupuesto de personal en el uso de fondos es una inconsistencia visible entre la intención de contratar y el capital solicitado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 33: Inversión inicial -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 15</h4>
+                    <h2>Inversión inicial</h2>
+                    <div class="divider"></div>
+                    <p>Capital invertido a la fecha: <strong>RD$50,000</strong>, destinado al desarrollo de la plataforma ecommerce. Se busca levantar un capital adicional de <strong>RD$400,000</strong> para financiar la fase de lanzamiento comercial.</p>
+                    <div class="table-wrapper" style="margin-top: 1.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th style="text-align: right;">Monto (RD$)</th>
+                                    <th style="text-align: right;">% del total</th>
+                                    <th>Propósito</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Producción de inventario inicial</strong></td>
+                                    <td style="text-align: right;">120,000</td>
+                                    <td style="text-align: right;">30%</td>
+                                    <td>Fabricación local del kit ritual completo y productos individuales para el primer semestre</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Publicidad y adquisición de clientes</strong></td>
+                                    <td style="text-align: right;">100,000</td>
+                                    <td style="text-align: right;">25%</td>
+                                    <td>Meta Ads, Google Ads, alianzas con influencers, contenido UGC</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Construcción de plataforma ecommerce</strong></td>
+                                    <td style="text-align: right;">30,000</td>
+                                    <td style="text-align: right;">17.5%</td>
+                                    <td>Desarrollo y puesta en marcha del sitio de venta directa</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Herramientas operativas y de desarrollo</strong></td>
+                                    <td style="text-align: right;">15,000</td>
+                                    <td style="text-align: right;">8.75%</td>
+                                    <td>Software de gestión y automatización (incluye suscripción anual a herramienta de productividad interna, ~RD$15,600/año)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Registro de marca</strong></td>
+                                    <td style="text-align: right;">12,000</td>
+                                    <td style="text-align: right;">3%</td>
+                                    <td>Registro de marca y logotipo ONAPI</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reserva de contingencia</strong></td>
+                                    <td style="text-align: right;">63,000</td>
+                                    <td style="text-align: right;">15.75%</td>
+                                    <td>Colchón operativo ante imprevistos de producción, logística o flujo de caja</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 1.5rem;">
+                        <p><strong>TOTAL: RD$400,000 (100%)</strong></p>
+                    </div>
+                    <div class="note-box" style="margin-top: 1rem;">
+                        <p><strong>NOTA SOBRE LA HERRAMIENTA DE DESARROLLO:</strong> La suscripción a la herramienta de productividad interna se incluye como herramienta operativa de desarrollo y automatización (construcción de sitio web, documentos de marca, automatizaciones), no como una plataforma de inteligencia artificial orientada al cliente final. No se presenta como ventaja competitiva diferenciadora frente a competidores, ya que es una herramienta de productividad interna, no un componente del producto que percibe el consumidor.</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1rem;">
+                        <p><strong>A RESOLVER — VER SECCIÓN 14:</strong> El uso de fondos actual no contiene una línea explícita de nómina/honorarios para los tres roles de contratación confirmados en la sección 14 (Ventas, Marketing, Logística). Si esos roles se cubren con personal pagado dentro de los primeros 12 meses, el presupuesto de RD$400,000 deberá ajustarse —ya sea reduciendo otra categoría o aumentando el monto total a levantar— antes de lanzar.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 34: Proyección financiera Año 1 -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 16</h4>
+                    <h2>Proyección financiera</h2>
+                    <h3>Año 1 (escenario conservador, base real del Plan de Negocios)</h3>
+                    <div class="divider"></div>
+                    <p>Basada en benchmarks de la industria para lanzamiento de marcas DTC de belleza premium en Latinoamérica, con presupuesto de medios pagados de RD$100,000, tasas de conversión de 1–2% en tráfico frío, y ticket promedio del kit principal de RD$5,040.</p>
+                    <div class="table-wrapper" style="margin-top: 1.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Periodo</th>
+                                    <th style="text-align: right;">Kits vendidos</th>
+                                    <th style="text-align: right;">Ingreso por kits (RD$)</th>
+                                    <th style="text-align: right;">Ventas individuales (+15%)</th>
+                                    <th style="text-align: right;">Ingreso total (RD$)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mes 1</strong></td>
+                                    <td style="text-align: right;">25</td>
+                                    <td style="text-align: right;">126,000</td>
+                                    <td style="text-align: right;">18,900</td>
+                                    <td style="text-align: right;">144,900</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mes 2-3 (c/u)</strong></td>
+                                    <td style="text-align: right;">40</td>
+                                    <td style="text-align: right;">201,600</td>
+                                    <td style="text-align: right;">30,240</td>
+                                    <td style="text-align: right;">231,840</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mes 4-6 (c/u)</strong></td>
+                                    <td style="text-align: right;">60</td>
+                                    <td style="text-align: right;">302,400</td>
+                                    <td style="text-align: right;">45,360</td>
+                                    <td style="text-align: right;">347,760</td>
+                                </tr>
+                                <tr style="background: var(--surface);">
+                                    <td><strong>Año 1 (total)</strong></td>
+                                    <td style="text-align: right;"><strong>~620</strong></td>
+                                    <td style="text-align: right;"><strong>3,124,800</strong></td>
+                                    <td style="text-align: right;"><strong>468,720</strong></td>
+                                    <td style="text-align: right;"><strong>3,593,520</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 35: Proyección Año 2 y 3 -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Proyección financiera</h4>
+                    <h2>Proyección Año 2 y Año 3 — supuesto conservador</h2>
+                    <div class="divider"></div>
+                    <p>El Plan de Negocios original solo se desarrolla Año 1. Para esta proyección a 3 años se aplica un supuesto de crecimiento conservador y decreciente, consistente con la curva típica de consolidación de marcas DTC de belleza premium tras el primer año de operación (mayor base de clientas recurrentes, pero desaceleración natural del crecimiento porcentual): <strong>+30% en Año 2, +25% en Año 3</strong>.</p>
+                    <div class="table-wrapper" style="margin-top: 1.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Año</th>
+                                    <th>Crecimiento aplicado</th>
+                                    <th style="text-align: right;">Ingreso total proyectado (RD$)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Año 1</strong></td>
+                                    <td>Base (benchmarks de lanzamiento DTC)</td>
+                                    <td style="text-align: right;"><strong>3,593,520</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Año 2</strong></td>
+                                    <td>+30% (Proyección)</td>
+                                    <td style="text-align: right;"><strong>4,671,576</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Año 3</strong></td>
+                                    <td>+25% (Proyección)</td>
+                                    <td style="text-align: right;"><strong>5,839,470</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 36: Estructura de costos y margen -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Proyección financiera</h4>
+                    <h2>Estructura de costos y margen</h2>
+                    <div class="divider"></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Concepto</th>
+                                    <th style="text-align: right;">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Precio de venta del kit (lanzamiento)</td>
+                                    <td style="text-align: right;"><strong>RD$5,040</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Costo de producción por kit</td>
+                                    <td style="text-align: right;">RD$1,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Margen bruto unitario</td>
+                                    <td style="text-align: right;"><strong>RD$4,040</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Margen bruto porcentual</td>
+                                    <td style="text-align: right;"><strong>80.2%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Ingreso bruto proyectado Año 1</td>
+                                    <td style="text-align: right;">RD$3,593,520</td>
+                                </tr>
+                                <tr>
+                                    <td>Costo de producción Año 1 (estimado)</td>
+                                    <td style="text-align: right;">RD$745,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Margen bruto proyectado Año 1 (antes de gastos operativos)</td>
+                                    <td style="text-align: right;"><strong>~RD$2,848,520</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-grid three" style="margin-top: 1.5rem;">
+                        <div class="card">
+                            <div class="card-title">Punto de equilibrio</div>
+                            <p class="card-text">Pendiente de cálculo formal — requiere consolidar gastos operativos fijos (no incluidos aún en este documento: posible nómina de los tres roles de la sección 14, alquiler si aplica, comisiones de pasarela de pago).</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Margen bruto</div>
+                            <p class="card-text">80.2% sobre precio de lanzamiento del kit</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Rentabilidad neta</div>
+                            <p class="card-text">No calculable aún — pendiente de un estado de resultados completo.</p>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>ADVERTENCIA FINANCIERA PARA REVISIÓN DEL INVERSIONISTA:</strong> El margen bruto de 80.2% asume que el costo de RD$1,000 por kit incluye la totalidad de insumos, envase, etiquetado, mano de obra y empaque de presentación (costo "totalmente cargado"), validado con una corrida de producción real. Este margen NO incluye comisiones de pasarela de pago, costo de empaque de envío, logística de última milla, ni gastos operativos generales (incluyendo la nómina pendiente de los tres roles de la sección 14). El margen neto real será sustancialmente menor al margen bruto aquí presentado. Las proyecciones de Año 2 y 3 son extrapolaciones con supuesto conservador, no datos ni compromisos — deben revisarse trimestralmente contra resultados reales una vez iniciada la operación.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 37: Riesgos y mitigación -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 17</h4>
+                    <h2>Riesgos y plan de mitigación</h2>
+                    <div class="divider"></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 35%;">Riesgo</th>
+                                    <th>Mitigación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Dependencia de un solo proveedor de manufactura local</strong></td>
+                                    <td>Formalizar acuerdo de manufactura por escrito con cláusulas de exclusividad de fórmula y capacidad mínima garantizada; identificar un segundo proveedor de respaldo a mediano plazo</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Capital limitado frente a marcas globales con presupuestos de marketing masivos</strong></td>
+                                    <td>Priorizar inversión en fase de prueba de creativos (40% del presupuesto de adquisición) antes de escalar gasto, con seguimiento semanal de CAC en los primeros 60 días</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Registro de marca (ONAPI) y constitución legal (SRL) pendientes</strong></td>
+                                    <td>Ejecutar ambos procesos antes de invertir más presupuesto en packaging, papelería o escalamiento de visibilidad en redes — la identidad de marca sin protección legal es un activo vulnerable a réplica</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Margen bruto de 80.2% sin validación de corrida de producción real</strong></td>
+                                    <td>Confirmar el costo de RD$1,000 por kit con una corrida real —ya ejecutada según registros del proyecto— y excluir explícitamente comisiones de pasarela, empaque de envío y última milla del cálculo de margen bruto presentado</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Equipo de liderazgo concentrado en una sola persona (Gerencia)</strong></td>
+                                    <td>Ejecutar el plan de contratación de los tres roles confirmados (Ventas, Marketing, Logística) en los próximos 12 meses, definiendo presupuesto y modalidad antes del cierre de la ronda de capital</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Estructura de retorno para el inversionista aún no definida (participación, deuda o regalías)</strong></td>
+                                    <td>Definir este punto antes de lanzar— es habitualmente la primera pregunta tras revisar las proyecciones financieras</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Logística de última milla sin definir (método y costo de envío)</strong></td>
+                                    <td>Definir proveedor de envío y costo al cliente final antes del lanzamiento, comunicándolo al cliente con claridad para evitar abandono de carrito</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Entrada de competidores con conceptos similares una vez validado el mercado</strong></td>
+                                    <td>Acelerar registro de marca (ONAPI) y construir comunidad temprana vía microinfluencers como barrera de lealtad antes de que el espacio "ritual japonés-latino" sea replicado</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dependencia de plataformas de publicidad digital (cambios de algoritmo, costos de adquisición)</strong></td>
+                                    <td>Diversificar entre Meta Ads, Google Ads y contenido orgánico (UGC) desde el lanzamiento, sin concentrar el 100% de adquisición en un solo canal pagado</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sensibilidad del consumidor a cambios económicos que afecten gasto discrecional premium</strong></td>
+                                    <td>Mantener el kit como ancla de entrada con descuento de lanzamiento comunicado en valor absoluto (RD$1,160), y sostener venta individual para clientas con menor disposición de gasto por transacción</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="warning-box" style="margin-top: 1.5rem;">
+                        <p><strong>RIESGO TRANSVERSAL MÁS URGENTE:</strong> De los riesgos listados, dos son bloqueantes legales con plazo indefinido si no se actúa ahora: el registro ante ONAPI y la constitución de la SRL. Ningún otro riesgo de esta tabla importa si la marca escala visibilidad en redes sociales sin tener la identidad protegida legalmente — ese es el riesgo que condiciona a todos los demás.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 38: Conclusiones - Lo resuelto -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Sección 18</h4>
+                    <h2>Conclusiones</h2>
+                    <h3>Lo que el negocio ya tiene resuelto</h3>
+                    <div class="divider"></div>
+                    <div class="card-grid two">
+                        <div class="card">
+                            <p class="card-text">Identidad de marca, narrativa cultural y sistema de producto completamente desarrollados antes del lanzamiento (Manual de Identidad v2.0, paleta verificada contra archivos reales, manual de 24 páginas).</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text">Capacidad de producción local confirmada, con estructura de costos que permite un margen bruto competitivo.</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text">Catálogo de precios definido y consistente, con estrategia de kit diseñada para maximizar ticket promedio.</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text">Tres buyer personas y cuatro líneas de producto, Aisuru creada. Próximamente (HANA, KAZE, SORA) alineadas con necesidades capilares reales del mercado.</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text">Eslogan principal, Propuesta única de valor, ADN de la marca (Personalidad, tono de voz, valores), Misión, Visión, Valores, Propósito, Identidad Visual.</p>
+                        </div>
+                        <div class="card">
+                            <p class="card-text">Competencia directa e indirecta, Cuantos productos iniciales serán (Se irán agregando más a medida que vayamos creciendo), Hosting, Dominio/aisuruessence.com, Google Ads, Google Analytics, Merchant Center, Meta Ads, Instagram, TikTok, Comunidad WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 39: Conclusiones - Lo pendiente -->
+            <section data-transition="slide">
+                <div class="slide-content">
+                    <h4>Conclusiones</h4>
+                    <h2>Lo que está pendiente de validar</h2>
+                    <div class="divider"></div>
+                    <ul>
+                        <li>Toda cifra de venta es proyección, no historial: la empresa está en <strong>pre-lanzamiento total</strong>.</li>
+                        <li>Registro formal de marca ante <strong>ONAPI</strong> y constitución legal como <strong>SRL</strong> — pendientes de ejecución.</li>
+                        <li>Estructura de retorno para el inversionista (participación, deuda o regalías) — <strong>no definida</strong>.</li>
+                        <li>Presupuesto de nómina para los tres roles de contratación confirmados (Ventas, Marketing, Logística) — <strong>no incluido aún</strong> en el uso de fondos de RD$400,000.</li>
+                        <li>Logística de última milla (método y costo de envío) — <strong>sin definir</strong>.</li>
+                    </ul>
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <p>La empresa presenta una oportunidad dentro de una industria en crecimiento, con un modelo escalable basado en productos de alta demanda, comercialización digital e identidad de marca ya desarrollada. <strong>El riesgo principal no es de producto ni de mercado: es de ejecución de los pendientes legales y de equipo antes de escalar inversión en adquisición de clientes.</strong></p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" aria-label="Anterior">&#10094;</button>
+        <span class="slide-counter" id="slideCounter">1 / 39</span>
+        <button class="nav-btn" id="nextBtn" aria-label="Siguiente">&#10095;</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Fullscreen -->
+    <button class="fullscreen-btn" id="fullscreenBtn" aria-label="Pantalla completa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+    </button>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const slides = document.querySelectorAll('.reveal .slides section');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const counter = document.getElementById('slideCounter');
+            const progressBar = document.getElementById('progressBar');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            function updateSlide(index) {
+                if (index < 0) index = 0;
+                if (index >= totalSlides) index = totalSlides - 1;
+
+                currentIndex = index;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('past', 'present', 'future');
+                    if (i < currentIndex) {
+                        slide.classList.add('past');
+                    } else if (i === currentIndex) {
+                        slide.classList.add('present');
+                    } else {
+                        slide.classList.add('future');
+                    }
+                });
+
+                counter.textContent = (currentIndex + 1) + ' / ' + totalSlides;
+                progressBar.style.width = ((currentIndex + 1) / totalSlides * 100) + '%';
+
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === totalSlides - 1;
+
+                // Scroll to top of slide
+                slides[currentIndex].scrollTop = 0;
+            }
+
+            function next() {
+                if (currentIndex < totalSlides - 1) {
+                    updateSlide(currentIndex + 1);
+                }
+            }
+
+            function prev() {
+                if (currentIndex > 0) {
+                    updateSlide(currentIndex - 1);
+                }
+            }
+
+            // Button events
+            nextBtn.addEventListener('click', next);
+            prevBtn.addEventListener('click', prev);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    next();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    prev();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    updateSlide(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    updateSlide(totalSlides - 1);
+                } else if (e.key === 'f' || e.key === 'F') {
+                    toggleFullscreen();
+                }
+            });
+
+            // Touch/swipe support
+            document.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            document.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        next();
+                    } else {
+                        prev();
+                    }
+                }
+            }
+
+            // Scroll wheel support (with debounce)
+            let scrollTimeout;
+            document.addEventListener('wheel', function(e) {
+                if (scrollTimeout) return;
+                scrollTimeout = setTimeout(() => {
+                    scrollTimeout = null;
+                }, 400);
+
+                const currentSlide = slides[currentIndex];
+                const isAtBottom = currentSlide.scrollTop + currentSlide.clientHeight >= currentSlide.scrollHeight - 5;
+                const isAtTop = currentSlide.scrollTop <= 5;
+
+                if (e.deltaY > 0 && isAtBottom) {
+                    next();
+                } else if (e.deltaY < 0 && isAtTop) {
+                    prev();
+                }
+            }, { passive: true });
+
+            // Fullscreen
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log('Error attempting to enable fullscreen:', err);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+            // Initialize
+            updateSlide(0);
+
+            // Fragment animation on slide change
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fragments = entry.target.querySelectorAll('.fragment');
+                        fragments.forEach((frag, i) => {
+                            setTimeout(() => {
+                                frag.classList.add('visible');
+                            }, i * 100);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            slides.forEach(slide => observer.observe(slide));
+
+        })();
+    </script>
+</body>
+</html>
